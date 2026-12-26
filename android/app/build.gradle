@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.ryanmarquardt.reformer'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.ryanmarquardt.reformer'
+        minSdk 25
+        targetSdk 30
+        versionCode 1
+        versionName '1.0'
+    }
+    // Sideloaded only, so the Play Store target version check does not apply.
+    lint { checkReleaseBuilds false; abortOnError false }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

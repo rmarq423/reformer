@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home screen tile: a carriage on its rail with three springs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#15191C" android:pathData="M0,0h320v180h-320z"/>
+    <path android:fillColor="#E5C08C" android:pathData="M40,120h240v14h-240z"/>
+    <path android:fillColor="#F4EFE6" android:pathData="M60,92h110v22h-110z"/>
+    <path android:strokeColor="#F2C230" android:strokeWidth="6" android:pathData="M178,94h62"/>
+    <path android:strokeColor="#2FAE7A" android:strokeWidth="6" android:pathData="M178,104h62"/>
+    <path android:strokeColor="#E4483F" android:strokeWidth="6" android:pathData="M178,114h62"/>
+    <path android:strokeColor="#F4EFE6" android:strokeWidth="8" android:strokeLineCap="round" android:pathData="M268,118L250,62"/>
+</vector>

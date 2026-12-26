@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Reformer</title>
+<style>
+:root{
+  --u:min(1vw,1.7778vh);
+  --ink:#15191c; --panel:#20262a; --line:#39424a; --text:#f4efe6; --soft:#b9b8b0;
+  --oak:#e5c08c; --yellow:#f2c230; --green:#2fae7a; --red:#e4483f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--text);overflow:hidden}
+body{font-family:"Amazon Ember","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:calc(var(--u)*2);line-height:1.3;-webkit-user-select:none;user-select:none}
+#app{position:fixed;inset:0;margin:auto;width:calc(var(--u)*100);height:calc(var(--u)*56.25);padding:calc(var(--u)*3) calc(var(--u)*5)}
+h1{font-size:calc(var(--u)*4.6);line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.soft{color:var(--soft)}
+.item{cursor:pointer;background:var(--panel);border:calc(var(--u)*.3) solid transparent;border-radius:calc(var(--u)*1);padding:calc(var(--u)*1) calc(var(--u)*2);font-weight:600;white-space:nowrap}
+.item.on{border-color:var(--oak)}
+.item.focus{background:var(--oak);color:#1b1408;border-color:var(--oak)}
+.col{display:flex;flex-direction:column;height:100%}
+.row{display:flex;gap:calc(var(--u)*1.4);align-items:center}
+.grow{flex:1;min-height:0}
+/* who */
+.who .item{flex:1;padding:calc(var(--u)*3);white-space:normal}
+.who .item b{display:block;font-size:calc(var(--u)*4)}
+/* home */
+.field{display:grid;grid-template-columns:calc(var(--u)*13) 1fr;align-items:center;margin-bottom:calc(var(--u)*1.7)}
+.dots{display:flex;gap:calc(var(--u)*.9);align-items:center}
+.dot{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;border:calc(var(--u)*.35) solid var(--oak)}
+.dot.full{background:var(--oak)}
+.start{font-size:calc(var(--u)*3);padding:calc(var(--u)*1.4) calc(var(--u)*5)}
+/* player */
+.play{display:grid;grid-template-columns:calc(var(--u)*55) 1fr;gap:calc(var(--u)*3);height:100%}
+.demo{background:#ece4d5;border-radius:calc(var(--u)*1.2);overflow:hidden;aspect-ratio:16/9.6;position:relative}
+.demo svg,.demo iframe,.demo>div{width:100%;height:100%;display:block;border:0;pointer-events:none}
+.clock{font-size:calc(var(--u)*13);line-height:.95;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.cue{font-size:calc(var(--u)*2.7);line-height:1.25;font-weight:600}
+.careful{color:var(--yellow);font-weight:600}
+.bar{height:calc(var(--u)*.9);background:var(--panel);border-radius:calc(var(--u)*1);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--oak);transform-origin:0 50%}
+.springs{display:flex;flex-direction:column;gap:calc(var(--u)*.55)}
+.sp{height:calc(var(--u)*1.15);display:flex;align-items:center;gap:calc(var(--u)*.6)}
+.sp s{flex:1;height:calc(var(--u)*.8);border-radius:9px;background:repeating-linear-gradient(90deg,#4a545c 0 calc(var(--u)*.22),transparent calc(var(--u)*.22) calc(var(--u)*.5));opacity:.5}
+.sp em{width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);border-radius:50%;border:calc(var(--u)*.3) solid #4a545c}
+.sp.hook s{background:repeating-linear-gradient(90deg,var(--k) 0 calc(var(--u)*.3),transparent calc(var(--u)*.3) calc(var(--u)*.5));opacity:1}
+.sp.hook em{background:var(--k);border-color:var(--k)}
+.big .springs{gap:calc(var(--u)*1.5)} .big .sp{height:calc(var(--u)*2.6)} .big .sp s{height:calc(var(--u)*1.7)} .big .sp em{width:calc(var(--u)*3);height:calc(var(--u)*3)}
+.spname{font-weight:700}
+.overlay{position:absolute;inset:0;background:var(--ink);padding:calc(var(--u)*7) calc(var(--u)*5);display:flex;flex-direction:column;gap:calc(var(--u)*2.4)}
+.overlay .row{flex-wrap:wrap}
+.keys{color:var(--soft);font-size:calc(var(--u)*1.6)}
+/* library */
+.lib{overflow:hidden;position:relative}
+.lib .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1.1);transition:transform .15s}
+.lib .item{padding:calc(var(--u)*1) calc(var(--u)*1.4);white-space:normal;font-size:calc(var(--u)*1.9)}
+.lib .item small{display:block;font-weight:500;font-size:calc(var(--u)*1.6);opacity:.8}
+.lib .item.off b{text-decoration:line-through;opacity:.6}
+.pips{display:inline-flex;gap:calc(var(--u)*.4);vertical-align:middle}
+.pips i{width:calc(var(--u)*1.3);height:calc(var(--u)*1.3);border-radius:50%;border:calc(var(--u)*.15) solid rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// Loads the two scripts fresh every time, so a git push shows up on the TV
+// without fighting a cached copy.
+['moves.js','app.js'].forEach(function(f){
+  var s=document.createElement('script');s.async=false;s.src=f+'?t='+Date.now();document.body.appendChild(s);
+});
+</script>
+</body>
+</html>
