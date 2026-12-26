@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">Reformer</string>
     <!-- The page the TV opens. Must match your GitHub Pages address. -->
-    <string name="app_url" translatable="false">https://ryanmarquardt.com/reformer/</string>
+    <string name="app_url" translatable="false">https://rmarq423.github.io/reformer/</string>
 </resources>
