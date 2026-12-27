@@ -28,17 +28,22 @@ h1{font-size:calc(var(--u)*4.6);line-height:1.08;font-weight:700;letter-spacing:
 .who .item{flex:1;padding:calc(var(--u)*3);white-space:normal}
 .who .item b{display:block;font-size:calc(var(--u)*4)}
 /* home */
-.field{display:grid;grid-template-columns:calc(var(--u)*13) 1fr;align-items:center;margin-bottom:calc(var(--u)*1.7)}
+.field{display:grid;grid-template-columns:calc(var(--u)*13) 1fr;align-items:center;margin-bottom:calc(var(--u)*1.1)}
 .dots{display:flex;gap:calc(var(--u)*.9);align-items:center}
 .dot{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;border:calc(var(--u)*.35) solid var(--oak)}
 .dot.full{background:var(--oak)}
 .start{font-size:calc(var(--u)*3);padding:calc(var(--u)*1.4) calc(var(--u)*5)}
 /* player */
-.play{display:grid;grid-template-columns:calc(var(--u)*55) 1fr;gap:calc(var(--u)*3);height:100%}
+.play{display:grid;grid-template-columns:calc(var(--u)*52) 1fr;gap:calc(var(--u)*3);height:100%}
 .demo{background:#ece4d5;border-radius:calc(var(--u)*1.2);overflow:hidden;aspect-ratio:16/9.6;position:relative}
 .demo svg,.demo iframe,.demo>div{width:100%;height:100%;display:block;border:0;pointer-events:none}
-.clock{font-size:calc(var(--u)*13);line-height:.95;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.cue{font-size:calc(var(--u)*2.7);line-height:1.25;font-weight:600}
+.clock{font-size:calc(var(--u)*10);line-height:.95;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.cue{font-size:calc(var(--u)*2.4);line-height:1.25;font-weight:600}
+.form{list-style:none;margin-top:calc(var(--u)*1.1);color:var(--soft)}
+.form li{padding-left:calc(var(--u)*1.6);border-left:calc(var(--u)*.4) solid var(--line);margin-top:calc(var(--u)*.5)}
+.form li.now{color:var(--text);border-color:var(--oak);font-weight:600}
+.rig{display:grid;grid-template-columns:calc(var(--u)*7.5) 1fr;margin-top:calc(var(--u)*.4);font-size:calc(var(--u)*1.75)}
+.rig span{color:var(--soft);font-weight:500}
 .careful{color:var(--yellow);font-weight:600}
 .bar{height:calc(var(--u)*.9);background:var(--panel);border-radius:calc(var(--u)*1);overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--oak);transform-origin:0 50%}

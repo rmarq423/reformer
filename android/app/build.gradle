@@ -7,8 +7,8 @@ android {
         applicationId 'com.ryanmarquardt.reformer'
         minSdk 25
         targetSdk 30
-        versionCode 2
-        versionName '1.1'
+        versionCode 3
+        versionName '1.2'
     }
     // Sideloaded only, so the Play Store target version check does not apply.
     lint { checkReleaseBuilds false; abortOnError false }

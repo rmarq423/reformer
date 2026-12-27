@@ -3,24 +3,33 @@ package com.ryanmarquardt.reformer;
 import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
 import android.view.KeyEvent;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.util.Locale;
+
 /**
- * A full-screen window onto the web page. It has two jobs:
+ * A full-screen window onto the web page. It has three jobs:
  *   1. Show the page at app_url (res/values/strings.xml).
  *   2. Hand every remote button to the page's window.remote(key) function.
+ *   3. Read text out loud when the page calls window.TV.speak(text, wait).
  * The buttons skip the normal browser route on purpose, so there is no cursor
  * and an embedded video can never steal them.
  */
 public class MainActivity extends Activity {
     private WebView web;
     private boolean failed;
+    private TextToSpeech voice;
+    private boolean voiceReady;
+    private String firstLine;   // said before the voice had finished loading
 
     @Override
     protected void onCreate(Bundle state) {
@@ -33,6 +42,16 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);                  // keeps your history and settings
         s.setMediaPlaybackRequiresUserGesture(false);  // lets beeps and clips start alone
+        web.setWebChromeClient(new WebChromeClient());
+        web.addJavascriptInterface(new Tv(), "TV");
+        voice = new TextToSpeech(this, status -> runOnUiThread(() -> {
+            if (status != TextToSpeech.SUCCESS || voice == null) return;   // no voice on this device: stay silent
+            voice.setLanguage(Locale.US);
+            voice.setSpeechRate(0.95f);
+            voiceReady = true;
+            if (firstLine != null) speakNow(firstLine, false);
+            firstLine = null;
+        }));
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onReceivedError(WebView v, WebResourceRequest req, WebResourceError err) {
@@ -45,6 +64,29 @@ public class MainActivity extends Activity {
         });
         setContentView(web);
         load();
+    }
+
+    private void speakNow(String text, boolean wait) {
+        voice.speak(text, wait ? TextToSpeech.QUEUE_ADD : TextToSpeech.QUEUE_FLUSH, null, "cue");
+    }
+
+    /** What the page can call as window.TV. */
+    private class Tv {
+        @JavascriptInterface
+        public void speak(String text, boolean wait) {
+            runOnUiThread(() -> {
+                if (voiceReady) speakNow(text, wait);
+                else firstLine = text;
+            });
+        }
+
+        @JavascriptInterface
+        public void hush() {
+            runOnUiThread(() -> {
+                firstLine = null;
+                if (voiceReady) voice.stop();
+            });
+        }
     }
 
     private void load() {
@@ -89,6 +131,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         // The page pauses the workout itself when it is hidden.
+        if (voiceReady) voice.stop();
         web.onPause();
         super.onPause();
     }
@@ -101,6 +144,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        voiceReady = false;
+        voice.shutdown();
+        voice = null;
         web.destroy();
         super.onDestroy();
     }
